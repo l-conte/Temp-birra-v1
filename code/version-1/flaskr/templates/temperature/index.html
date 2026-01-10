@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block header %}
+  <h1>{% block title %}Posts{% endblock %}</h1>
+  
+    <a class="action" href="{{ url_for('temperature.create') }}">New</a>
+  
+{% endblock %}
+
+{% block content %}
+  {% for t in fermentazioni %}
+    <article class="post">
+      <header>
+        <div>
+          <h1>{{ t['recipe'] }}</h1>
+          <div class="about">by  {{ t['created_user'].strftime('%Y-%m-%d') }}</div>
+        </div>
+     
+          <a class="action" href="{{ url_for('blog.update', id=post['id']) }}">Edit</a>
+ 
+      </header>
+      <p class="body">{{ t['configure'] }}</p>
+    </article>
+    {% if not loop.last %}
+      <hr>
+    {% endif %}
+  {% endfor %}
+{% endblock %}
