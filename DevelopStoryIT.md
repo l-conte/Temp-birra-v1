@@ -267,3 +267,13 @@ L'idea per aumentare la complessità del sistema consiste:
 + nestjs gestione del modello MVC
 + python per il recupero temporizzato dei campioni dai sensori
 
+
+
+# Gestione del progetto git
+
+Per ogni versione utilizzero un repo master (birra-master) che conterrà tutte le versioni sotto forma di subtree e per ogni versione ci sarà il suo repo specifico.
+
+piccolo elenco di comandi per il subtree:
++ aggiungere un repo remoto al progetto: `git remote add alias-repo https://github.com/utente/repo.git`
++ aggiungere un repo come subtree : `git subtree add --prefix=percorso/cartella/repo alias-repo branch` ps se non va l'alias potete inserire direttamente l'https
++ eseguire il push del subtree repo : `git subtree push --prefix=percorso/cartella/repo alias-repo branch`
