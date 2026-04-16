@@ -1,0 +1,24 @@
+
+#docker compose up -d --build
+
+services:
+  proxy:
+    build: 
+      context: .
+      dockerfile: nginx.Dockerfile
+    image: proxy-birra
+    ports:
+      - "80:80"
+    
+  temp-birra:
+    build:
+      context: .
+      dockerfile: flask.Dockerfile
+    image: birra-v1   
+    #entrypoint: --app flaskr init-db
+    #command:
+     # - pwd
+      #- flask --app flaskr run -h 0.0.0.0 --debug 
+      #- flask --app flaskr init-db
+    ports:
+      - "5000:5000"

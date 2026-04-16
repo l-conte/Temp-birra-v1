@@ -1,10 +1,11 @@
 import sqlite3
 from datetime import datetime
-
+import json
 import click
-from flask import current_app, g
 from flask.cli import with_appcontext
-
+from flask import (
+    Blueprint, flash,  redirect, render_template, request, session, url_for, current_app, g,jsonify
+)
 
 def get_db():
     if 'db' not in g:
@@ -31,7 +32,6 @@ def init_db():
 
 
 @click.command('init-db')
-@with_appcontext
 def init_db_command():
     """Clear the existing data and create new tables."""
     init_db()
@@ -40,3 +40,17 @@ def init_db_command():
 def init_app(app):
     app.teardown_appcontext(close_db)
     app.cli.add_command(init_db_command)
+
+
+bp = Blueprint('health', __name__)
+
+
+@bp.route('/health/db')
+def check_db():
+    try:
+        db = get_db()
+        # Esegue una query semplice per verificare la connessione
+        db.execute( 'SELECT * FROM user ')
+        return json.dumps({"status": "ok", "message": "Database connesso"}), 200
+    except Exception as e:
+        return json.dumps({"status": "error", "message": str(e)}), 500

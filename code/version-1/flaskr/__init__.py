@@ -29,6 +29,7 @@ def create_app(test_config=None):
     
     from . import db
     db.init_app(app)
+    app.register_blueprint(db.bp)
     
     from . import auth
     app.register_blueprint(auth.bp)

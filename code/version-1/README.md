@@ -10,3 +10,5 @@ Start to this functionality:
 + visualize the temperature during thr fermentatio period with a graph
 + changing of control temperature alghoritm 
 
+
+# 

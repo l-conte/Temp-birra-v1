@@ -1,6 +1,10 @@
 # Temp-birra-v1
 Prima versione per il controllo della temperatura nella fase di fermentaizone della birra
 
+# Uso
+
+Per lanciare l'applicazione possiamo utilizzare i comandi presenti nel file start.sh
+
 # Architettura
 Partendo alla funzinalità seguenti:
 + connessione e salvataggio dei dati di temperatura provenienti dal sensore
@@ -21,3 +25,6 @@ Le tecnologie che utilizzeremo sono:
 + Flask come gestore API e server
 + SQLlite per la gestione dei dati 
 + un processo in background che si occuperà di leggere i dati dai sensori e cambiare lo stato dell'interruttore
+
+
+

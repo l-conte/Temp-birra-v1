@@ -1,0 +1,4 @@
+Flask
+build
+waitress
+python-dotenv
